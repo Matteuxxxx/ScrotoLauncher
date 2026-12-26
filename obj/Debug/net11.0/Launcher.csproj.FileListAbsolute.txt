@@ -1,0 +1,16 @@
+C:\Users\Matteo\Documents\launcher\Launcher\bin\Debug\net11.0\Launcher.exe
+C:\Users\Matteo\Documents\launcher\Launcher\bin\Debug\net11.0\Launcher.deps.json
+C:\Users\Matteo\Documents\launcher\Launcher\bin\Debug\net11.0\Launcher.runtimeconfig.json
+C:\Users\Matteo\Documents\launcher\Launcher\bin\Debug\net11.0\Launcher.runtimeconfig.dev.json
+C:\Users\Matteo\Documents\launcher\Launcher\bin\Debug\net11.0\Launcher.dll
+C:\Users\Matteo\Documents\launcher\Launcher\bin\Debug\net11.0\Launcher.pdb
+C:\Users\Matteo\Documents\launcher\Launcher\obj\Debug\net11.0\Launcher.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Matteo\Documents\launcher\Launcher\obj\Debug\net11.0\Launcher.AssemblyInfoInputs.cache
+C:\Users\Matteo\Documents\launcher\Launcher\obj\Debug\net11.0\Launcher.AssemblyInfo.cs
+C:\Users\Matteo\Documents\launcher\Launcher\obj\Debug\net11.0\Launcher.csproj.CoreCompileInputs.cache
+C:\Users\Matteo\Documents\launcher\Launcher\obj\Debug\net11.0\Launcher.dll
+C:\Users\Matteo\Documents\launcher\Launcher\obj\Debug\net11.0\refint\Launcher.dll
+C:\Users\Matteo\Documents\launcher\Launcher\obj\Debug\net11.0\Launcher.pdb
+C:\Users\Matteo\Documents\launcher\Launcher\obj\Debug\net11.0\Launcher.genruntimeconfig.cache
+C:\Users\Matteo\Documents\launcher\Launcher\obj\Debug\net11.0\ref\Launcher.dll
+C:\Users\Matteo\Documents\launcher\Launcher\obj\Debug\net11.0\Launcher.csproj.Up2Date
