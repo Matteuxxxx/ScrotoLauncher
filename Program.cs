@@ -11,7 +11,7 @@ public static class GitHubReleaseChecker
 {
 	private static readonly HttpClient Http = CreateClient();
 	private static string ProgramsDir = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-	private static readonly string Folder = Path.Combine(ProgramsDir, "Matteuxxxx", "scroto");
+	private static readonly string Folder = Path.Combine(ProgramsDir, "Programs", "Matteuxxxx", "scroto");
 
 	private static HttpClient CreateClient()
 	{
@@ -74,6 +74,7 @@ public static class GitHubReleaseChecker
 
 	private static async Task UpdateAsync()
 	{
+		Directory.CreateDirectory(Folder);
 		var (latest, assets) = await GetLatestReleaseAsync("Matteuxxxx", "scroto");
 
 		string versionPath = Path.Combine(Folder, "version.txt");
