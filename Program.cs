@@ -11,8 +11,9 @@ public static class GitHubReleaseChecker
 {
 	private static readonly HttpClient Http = CreateClient();
 	private static string ProgramsDir = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-	private static string Folder = GetInstallFolder();
+	private static string Folder;
 	private static readonly string LFolder = Path.Combine(ProgramsDir, "Matteuxxxx", "ScrotoLauncher");
+	private static readonly string fallback = Path.Combine(ProgramsDir, "Programs", "Matteuxxxx", "scroto");
 
 	private static HttpClient CreateClient()
 	{
@@ -21,29 +22,28 @@ public static class GitHubReleaseChecker
 		return client;
 	}
 	
-	private string GetInstallFolder()
+	private static string GetInstallFolder()
 	{
-		if (File.Exists(LFolder))
+		Directory.CreateDirectory(LFolder);
+		if (File.Exists(Path.Combine(LFolder, "path.txt")) && string.IsNullOrWhiteSpace(File.ReadAllText(Path.Combine(LFolder, "path.txt"))))
 		{
-			if (File.Exists(Path.Combine(LFolder, "path.txt")) && !File.IsNull(Path.Combine(LFolder, "path.txt")))
-			{
-				return File.ReadAllText(Path.Combine(LFolder, "path.txt")).Trim();
-			}
-			else
-			{
-				using var dialog = new FolderBrowserDialog();
-				dialog.Description = "Where do you want to install the game?";
-
-				if (dialog.ShowDialog() == DialogResult.OK)
-				{
-					string chosen = dialog.SelectedPath;
-					
-					File.WriteAllText(Path.Combine(LFolder, "path.txt"), chosen.Trim());
-					return chosen;
-				}
-			}
+			return File.ReadAllText(Path.Combine(LFolder, "path.txt")).Trim();
 		}
-		else Directory.CreateDirectory(LFolder);
+		else
+		{
+			
+			using var dialog = new FolderBrowserDialog();
+			dialog.SelectedPath = fallback;
+			dialog.Description = "Where do you want to install the game?";
+			if (dialog.ShowDialog() == DialogResult.OK)
+			{
+				string chosen = dialog.SelectedPath;
+				
+				File.WriteAllText(Path.Combine(LFolder, "path.txt"), chosen.Trim());
+				return chosen;
+			}
+			else return fallback;
+		}
 	}
 	public static async Task<(string Tag, Dictionary<string, string> Assets)> GetLatestReleaseAsync(string owner, string repo)
 	{
@@ -128,6 +128,7 @@ public static class GitHubReleaseChecker
 	[STAThread]
 	public static void Main()
 	{
+		Folder = GetInstallFolder();
 		try
 		{
 			UpdateAsync().GetAwaiter().GetResult();
