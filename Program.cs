@@ -10,7 +10,8 @@ using System.Threading.Tasks;
 public static class GitHubReleaseChecker
 {
 	private static readonly HttpClient Http = CreateClient();
-	private static readonly string Folder = AppContext.BaseDirectory;
+	private static string ProgramsDir = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+	private static readonly string Folder = Path.Combine(ProgramsDir, "Matteuxxxx", "scroto");
 
 	private static HttpClient CreateClient()
 	{
