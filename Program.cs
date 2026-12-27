@@ -11,7 +11,8 @@ public static class GitHubReleaseChecker
 {
 	private static readonly HttpClient Http = CreateClient();
 	private static string ProgramsDir = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-	private static readonly string Folder = Path.Combine(ProgramsDir, "Programs", "Matteuxxxx", "scroto");
+	private static string Folder = GetInstallFolder()
+	private static readonly string LFolder = Path.Combine(ProgramsDir, "Matteuxxxx", "ScrotoLauncher");
 
 	private static HttpClient CreateClient()
 	{
@@ -19,7 +20,31 @@ public static class GitHubReleaseChecker
 		client.DefaultRequestHeaders.UserAgent.ParseAdd("dotnet-version-checker");
 		return client;
 	}
+	
+	private string GetInstallFolder()
+	{
+		if (File.Exists(LFolder))
+		{
+			if (File.Exists(Path.Combine(LFolder, "path.txt")) && !File.IsNull(Path.Combine(LFolder, "path.txt")))
+			{
+				return File.ReadAllText(Path.Combine(LFolder, "path.txt")).Trim();
+			}
+			else
+			{
+				using var dialog = new FolderBrowserDialog();
+				dialog.Description = "Where do you want to install the game?";
 
+				if (dialog.ShowDialog() == DialogResult.OK)
+				{
+					string chosen = dialog.SelectedPath;
+					
+					File.WriteAllText(Path.Combine(LFolder, "path.txt"), chosen.Trim());
+					return chosen;
+				}
+			}
+		}
+		else Directory.CreateDirectory(LFolder);
+	}
 	public static async Task<(string Tag, Dictionary<string, string> Assets)> GetLatestReleaseAsync(string owner, string repo)
 	{
 		string url = $"https://api.github.com/repos/{owner}/{repo}/releases/latest";

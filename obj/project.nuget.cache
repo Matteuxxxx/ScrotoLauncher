@@ -1,8 +1,13 @@
 {
   "version": 2,
-  "dgSpecHash": "agEweeNNVsc=",
+  "dgSpecHash": "G/elfYK826M=",
   "success": true,
   "projectFilePath": "C:\\Users\\Matteo\\Documents\\launcher\\Launcher\\Launcher.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "C:\\Users\\Matteo\\.nuget\\packages\\microsoft.net.illink.tasks\\11.0.1\\microsoft.net.illink.tasks.11.0.1.nupkg.sha512",
+    "C:\\Users\\Matteo\\.nuget\\packages\\microsoft.netcore.app.runtime.win-x64\\11.0.1\\microsoft.netcore.app.runtime.win-x64.11.0.1.nupkg.sha512",
+    "C:\\Users\\Matteo\\.nuget\\packages\\microsoft.windowsdesktop.app.runtime.win-x64\\11.0.1\\microsoft.windowsdesktop.app.runtime.win-x64.11.0.1.nupkg.sha512",
+    "C:\\Users\\Matteo\\.nuget\\packages\\microsoft.aspnetcore.app.runtime.win-x64\\11.0.1\\microsoft.aspnetcore.app.runtime.win-x64.11.0.1.nupkg.sha512"
+  ],
   "logs": []
 }
