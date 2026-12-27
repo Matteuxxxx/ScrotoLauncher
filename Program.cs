@@ -103,7 +103,7 @@ public static class GitHubReleaseChecker
 	{
 		try
 		{
-			await UpdateAsync().GetAwaiter().GetResult();
+			UpdateAsync().GetAwaiter().GetResult();
 		}
 		catch (Exception ex)
 		{
