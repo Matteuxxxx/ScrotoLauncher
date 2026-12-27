@@ -11,7 +11,7 @@ public static class GitHubReleaseChecker
 {
 	private static readonly HttpClient Http = CreateClient();
 	private static string ProgramsDir = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-	private static string Folder = GetInstallFolder()
+	private static string Folder = GetInstallFolder();
 	private static readonly string LFolder = Path.Combine(ProgramsDir, "Matteuxxxx", "ScrotoLauncher");
 
 	private static HttpClient CreateClient()
