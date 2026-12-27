@@ -1,0 +1,2 @@
+C:\Users\Matteo\Documents\launcher\Launcher\bin\Release\net11.0\win-x64\publish\Launcher.pdb
+C:\Users\Matteo\Documents\launcher\Launcher\bin\Release\net11.0\win-x64\publish\Launcher.exe

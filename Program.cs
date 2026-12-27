@@ -98,11 +98,12 @@ public static class GitHubReleaseChecker
 		Console.WriteLine($"ready: {latest}");
 	}
 
-	public static async Task Main()
+	[STAThread]
+	public static void Main()
 	{
 		try
 		{
-			await UpdateAsync();
+			await UpdateAsync().GetAwaiter().GetResult();
 		}
 		catch (Exception ex)
 		{
