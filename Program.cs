@@ -46,7 +46,26 @@ public static class GitHubReleaseChecker
 		{
 			response.EnsureSuccessStatusCode();
 			await using var file = File.Create(tmp);
-			await response.Content.CopyToAsync(file);
+			await using var input = await response.Content.ReadAsStreamAsync();
+
+			var buffer = new byte[81920];
+			long done = 0;
+			int read;
+			int width = 20;
+			long? total = response.Content.Headers.ContentLength;
+			while ((read = await input.ReadAsync(buffer)) > 0)
+			{
+				await file.WriteAsync(buffer.AsMemory(0, read));
+				done += read;
+				long doncent = done * 100 / total.Value;
+				long undoncent = 100 - doncent;
+
+				int filled = Math.Clamp((int)(doncent * width / 100), 0, width);
+				int empty = Math.Clamp((int)(undoncent * width / 100), 0, width - filled);
+
+				Console.Write($"\r {doncent}% [{new string('#', filled)}{new string('-', empty)}]");
+			}
+			Console.WriteLine();
 		}
 
 		File.Move(tmp, final, overwrite: true);
@@ -64,6 +83,7 @@ public static class GitHubReleaseChecker
 		{
 			await DownloadAsync(assets, "base.zip");
 			ZipFile.ExtractToDirectory(Path.Combine(Folder, "base.zip"), Folder, overwriteFiles: true);
+			File.Delete(Path.Combine(Folder, "base.zip"));
 		}
 
 		if (current != latest ||
